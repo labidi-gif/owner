@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cœur interactif</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #ffe6e6;
+      font-family: Arial, sans-serif;
+      flex-direction: column;
+    }
+
+    .heart {
+      width: 100px;
+      height: 100px;
+      background-color: red;
+      position: relative;
+      transform: rotate(-45deg);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .heart:hover {
+      transform: rotate(-45deg) scale(1.2);
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      background-color: red;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -50px;
+      left: 0;
+    }
+
+    .heart::after {
+      top: 0;
+      left: 50px;
+    }
+
+    #message {
+      margin-top: 20px;
+      font-size: 24px;
+      color: #e60000;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="heart" id="heart"></div>
+  <div id="message">I love you Ahlem ❤️</div>
+
+  <script>
+    const heart = document.getElementById('heart');
+    const message = document.getElementById('message');
+
+    heart.addEventListener('click', () => {
+      message.style.display = 'block';
+    });
+  </script>
+
+</body>
+</html>
